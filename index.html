@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>🏆 Panini FIFA World Cup 2026™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#080910;--bg-card:#0f1018;--bg-el:#161824;
+  --border:#1e2030;--border-sub:#181929;
+  --text:#e8ebf8;--muted:#565870;--faint:#262840;
+  --green:#2ecc8a;--green-bg:#041510;--green-brd:#0a3d24;
+  --gold:#f5a623;--gold-bg:#150f03;--gold-brd:#7a4e00;
+  --red:#f06565;--red-bg:#150606;--red-brd:#7a1818;
+  --blue:#5b9cf6;--blue-bg:#040d1e;--blue-brd:#1a3a7a;
+  --foil:#a78bfa;--foil-bg:#0e0818;--foil-brd:#4c1d95;
+  --accent:#f5a623;
+  --font:'DM Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono','Courier New',monospace;
+  --title:'Barlow Condensed',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden;}
+button{cursor:pointer;font-family:var(--font);border:none;}
+input{font-family:var(--font);}
+
+/* scrollbar */
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* toast */
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--bg-card);border:1px solid var(--green-brd);
+  border-radius:10px;padding:9px 18px;font-size:12px;color:var(--green);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);z-index:200;font-family:var(--mono);
+  white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.5);
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* header bg effect */
+#appHeader{
+  background:linear-gradient(180deg,#0d0e1c 0%,transparent 100%);
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+/* nav tabs — group level */
+.nav-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-scroll::-webkit-scrollbar{display:none;}
+.nav-tabs{display:flex;gap:4px;padding:0 16px 12px;width:max-content;}
+.nav-tab{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 10px 8px;border-radius:9px;
+  border:1px solid var(--border);background:var(--bg-card);
+  color:var(--muted);font-size:10px;font-family:var(--mono);
+  transition:all .15s;cursor:pointer;flex-shrink:0;min-width:52px;
+  position:relative;overflow:hidden;
+}
+.nav-tab .tab-flag{font-size:18px;line-height:1;}
+.nav-tab .tab-code{font-size:9px;font-weight:600;letter-spacing:.03em;}
+.nav-tab .tab-prog{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--border);}
+.nav-tab .tab-prog-fill{height:100%;background:var(--blue);transition:width .4s ease;}
+.nav-tab.active{border-color:var(--green);background:var(--green-bg);color:var(--green);}
+.nav-tab.active .tab-prog-fill{background:var(--green);}
+.nav-tab.done{border-color:var(--green-brd);background:#050f0a;}
+
+/* stat cards */
+.stat-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:12px 14px;
+}
+.stat-label{font-size:9px;font-weight:600;letter-spacing:.1em;font-family:var(--mono);margin-bottom:4px;}
+.stat-val{font-size:28px;font-weight:800;font-family:var(--title);line-height:1;letter-spacing:.01em;}
+
+/* group view */
+.group-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px;
+}
+.group-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;
+}
+.group-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--border);
+  cursor:pointer;user-select:none;
+}
+.group-label{font-family:var(--title);font-size:18px;font-weight:800;letter-spacing:.05em;color:var(--accent);}
+.group-teams{padding:8px;}
+.team-row{
+  display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;
+  cursor:pointer;transition:background .12s;
+}
+.team-row:hover,.team-row:active{background:var(--bg-el);}
+.team-flag{font-size:20px;flex-shrink:0;}
+.team-name{font-size:13px;font-weight:500;color:var(--text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.team-mini-prog{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.team-pct{font-size:10px;font-family:var(--mono);color:var(--muted);}
+.team-bar{width:40px;height:3px;background:var(--faint);border-radius:2px;overflow:hidden;}
+.team-bar-fill{height:100%;background:var(--blue);border-radius:2px;transition:width .3s;}
+
+/* sticker grid */
+.sticker-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:5px;
+}
+.sticker{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:9px;
+  padding:9px 10px;cursor:pointer;user-select:none;
+  transition:border-color .1s,background .1s;
+  position:relative;min-height:72px;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;flex-direction:column;
+}
+.sticker-id{font-size:10px;font-weight:500;font-family:var(--mono);padding:1px 6px;border-radius:4px;}
+.sticker-name{font-size:11px;color:var(--muted);line-height:1.3;margin-top:4px;flex:1;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.sticker.have .sticker-name{color:var(--text);font-weight:500;}
+.sticker-controls{display:flex;align-items:center;gap:4px;margin-top:6px;}
+.ctrl-btn{width:22px;height:22px;border-radius:5px;background:var(--bg-el);border:1px solid var(--border);
+  font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;
+  padding:0;line-height:1;transition:background .1s;}
+.ctrl-btn:active{background:var(--faint);}
+.sticker-count{font-size:12px;font-weight:600;min-width:20px;text-align:center;font-family:var(--mono);}
+
+/* filter pills */
+.filter-pill{
+  padding:6px 13px;border-radius:20px;font-size:12px;font-weight:500;
+  border:1px solid var(--border);background:transparent;color:var(--muted);
+  transition:all .15s;white-space:nowrap;
+}
+.filter-pill.active{background:var(--green-bg);border-color:var(--green-brd);color:var(--green);}
+
+/* section header in detail view */
+.detail-header{
+  position:sticky;top:0;z-index:50;background:var(--bg);
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.back-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:8px;
+  background:var(--bg-card);border:1px solid var(--border);
+  color:var(--muted);font-size:12px;font-family:var(--font);
+  transition:all .15s;
+}
+.back-btn:hover,.back-btn:active{border-color:var(--blue);color:var(--blue);}
+
+/* progress bar */
+.prog-bar{background:var(--bg-el);border-radius:99px;height:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green),#10b981);border-radius:99px;transition:width .6s ease;}
+
+/* search */
+.search-box{
+  flex:1;min-width:0;font-size:13px;padding:9px 14px;
+  border-radius:10px;border:1px solid var(--border);
+  background:var(--bg-card);color:var(--text);outline:none;
+  transition:border-color .15s;
+}
+.search-box:focus{border-color:var(--blue);}
+
+/* panels */
+.panel{
+  background:var(--bg-el);border:1px solid var(--border);border-radius:12px;
+  padding:14px;margin-bottom:12px;max-height:240px;overflow-y:auto;
+}
+.panel-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid var(--border-sub);
+}
+.panel-badge{
+  font-size:11px;font-weight:600;font-family:var(--mono);
+  padding:2px 8px;border-radius:20px;flex-shrink:0;margin-left:8px;
+}
+
+/* drive widget */
+.drive-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .3s;}
+.drive-dot.on{background:var(--green);box-shadow:0 0 6px var(--green);}
+
+/* mobile bottom nav area */
+@media(max-width:600px){
+  .stats-4{grid-template-columns:1fr 1fr!important;}
+  .sticker-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}
+  .group-grid{grid-template-columns:1fr;}
+}
+@media(min-width:601px){
+  .sticker-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+}
+
+/* view transitions */
+.view{animation:fadeIn .18s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+/* legend */
+.legend-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+
+/* Editor */
+.edit-item.over { border-color: var(--blue); background: var(--blue-bg); }
+</style>
+</head>
+<body>
+<div id="appHeader">
+  <div style="max-width:1040px;margin:0 auto;padding:12px 16px 0;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:var(--title);font-size:24px;font-weight:800;letter-spacing:.05em;line-height:1;">
+          🏆 PANINI WC 2026™
+        </div>
+        <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:2px;" id="headerSub">cargando...</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:7px;">
+          <span class="drive-dot" id="driveDot"></span>
+          <span id="driveUser" style="color:var(--muted);font-size:11px;font-family:var(--mono);">Sin sync</span>
+          <button id="driveCta" onclick="driveAction()" style="background:transparent;color:#4285F4;border:1px solid rgba(66,133,244,.35);border-radius:7px;font-size:11px;padding:5px 11px;font-family:var(--font);transition:all .15s;">☁ Drive</button>
+        </div>
+        <div id="resetZone"></div>
+      </div>
+    </div>
+    <div class="nav-scroll">
+      <div class="nav-tabs" id="navTabs"></div>
+    </div>
+  </div>
+</div>
+
+<div id="mainContent" style="max-width:1040px;margin:0 auto;padding:16px 16px 80px;"></div>
+<div id="toast">✓ Guardado</div>
+
+<script>
+/* ================================================================
+   CONFIGURACIÓN GOOGLE DRIVE
+================================================================ */
+const GDRIVE_CFG = {
+  CLIENT_ID: '294876586139-bc0pjuipsbt07kp4pv7gg9i9nikt3uau.apps.googleusercontent.com',
+  API_KEY:   'AIzaSyDlhK4RsbHYRCz-KUMdgJoUHw4vCXQKbqo',
+  SCOPE:     'https://www.googleapis.com/auth/drive.appdata',
+  FILENAME:  'panini_wc2026.json',
+};
+const STORAGE_KEY = 'panini-wc2026-v3';
+const STORAGE_TEAMS_KEY = 'panini-wc2026-teams';
+
+// ─── helpers ───────────────────────────────────────────────────
+function mkT(code, flag, name, p) {
+  const s = [];
+  s.push({ id:`${code}1`, name:`Escudo - ${name}`, section:code, sName:name, flag, foil:true });
+  for(let i=0;i<11;i++) s.push({ id:`${code}${i+2}`, name:p[i]||`Jugador ${i+2}`, section:code, sName:name, flag });
+  s.push({ id:`${code}13`, name:`Foto del equipo - ${name}`, section:code, sName:name, flag });
+  for(let i=0;i<7;i++) s.push({ id:`${code}${i+14}`, name:p[i+11]||`Jugador ${i+14}`, section:code, sName:name, flag });
+  return s;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+// ─── data ──────────────────────────────────────────────────────
+const FWC = [
+  {id:'00',name:'Logo Panini - Carlo Parola',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC1',name:'Emblema Oficial',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC2',name:'Emblema Oficial (variante)',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC3',name:'Mascotas Oficiales',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC4',name:'Eslogan Oficial',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC5',name:'Balón Oficial',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC6',name:'Canadá - Sedes y Ciudades',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC7',name:'México - Sedes y Ciudades',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC8',name:'USA - Sedes y Ciudades',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC9',name:'Italia 1934 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC10',name:'Uruguay 1950 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC11',name:'Alemania 1954 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC12',name:'Brasil 1962 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC13',name:'Alemania 1974 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC14',name:'Argentina 1986 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC15',name:'Brasil 1994 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC16',name:'Brasil 2002 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC17',name:'Italia 2006 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC18',name:'Alemania 2014 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+  {id:'FWC19',name:'Argentina 2022 - Historia',section:'FWC',sName:'Intro & Historia',flag:'🌍',foil:true},
+];
+
+const CC = [
+  {id:'CC1',name:'Lamine Yamal - España',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC2',name:'Federico Valverde - Uruguay',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC3',name:'Lautaro Martínez - Argentina',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC4',name:'Gabriel Magalhães - Brasil',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC5',name:'Harry Kane - Inglaterra',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC6',name:'Joško Gvardiol - Croacia',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC7',name:'Alphonso Davies - Canadá',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC8',name:'Joshua Kimmich - Alemania',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC9',name:'Santiago Giménez - México',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC10',name:'Virgil van Dijk - Países Bajos',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC11',name:'Emiliano Martínez - Argentina',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC12',name:'Jefferson Lerma - Colombia',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC13',name:'Raúl Jiménez - México',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+  {id:'CC14',name:'Enner Valencia - Ecuador',section:'CC',sName:'Coca-Cola',flag:'🥤'},
+];
+
+const GROUPS = {
+  A: ['MEX','RSA','KOR','CZE'],
+  B: ['CAN','BIH','QAT','SUI'],
+  C: ['BRA','MAR','HAI','SCO'],
+  D: ['USA','PAR','AUS','TUR'],
+  E: ['GER','CUW','CIV','ECU'],
+  F: ['NED','JPN','SWE','TUN'],
+  G: ['BEL','EGY','IRN','NZL'],
+  H: ['ESP','CPV','KSA','URU'],
+  I: ['FRA','SEN','IRQ','NOR'],
+  J: ['ARG','ALG','AUT','JOR'],
+  K: ['POR','COD','UZB','COL'],
+  L: ['ENG','CRO','GHA','PAN'],
+};
+
+const TEAMS_DATA = [
+  // GRUPO A
+  ['MEX','🇲🇽','México',['Luis Malagón','Johan Vásquez','Jorge Sánchez','César Montes','Jesús Gallardo','Israel Reyes','Diego Lainez','Carlos Rodríguez','Edson Álvarez','Orbelín Pineda','Marcel Ruiz','Érick Sánchez','Hirving Lozano','Santiago Giménez','Raúl Jiménez','Alexis Vega','Roberto Alvarado','César Huerta']],
+  ['RSA','🇿🇦','Sudáfrica',['Ronwen Williams','Sipho Chaine','Aubrey Modiba','Samukele Kabini','Mbekezeli Mbokazi','Khulumani Ndamane','Siyabonga Ngezana','Khuliso Mudau','Nkosinathi Sibisi','Teboho Mokoena','Thalente Mbatha','Bathusi Aubaas','Yaya Sithole','Sipho Mbule','Lyle Foster','Iqraam Rayners','Mohau Nkota','Oswin Appollis']],
+  ['KOR','🇰🇷','Corea del Sur',['Hyeon-Woo Jo','Seung-Gyu Kim','Min-Jae Kim','Yu-Min Cho','Young-Woo Seol','Han-Beom Lee','Tae-Seok Lee','Myung-Jae Lee','Jae-Sung Lee','In-Beom Hwang','Kang-In Lee','Seung-Ho Paik','Jens Castrop','Donggyeong Lee','Gue-Sung Cho','Heung-Min Son','Hee-Chan Hwang','Hyeongyu Oh']],
+  ['CZE','🇨🇿','Chequia',['Matěj Kovář','Jindřich Staněk','Ladislav Krejčí','Vladimír Coufal','Jaroslav Zelený','Tomáš Holeš','David Zima','Michal Sadílek','Lukáš Provod','Lukáš Červ','Tomáš Souček','Pavel Šulc','Matěj Vydra','Vasil Kušej','Tomáš Chorý','Václav Černý','Adam Hložek','Patrik Schick']],
+
+  // GRUPO B
+  ['CAN','🇨🇦','Canadá',['Dayne St. Clair','Alphonso Davies','Alistair Johnston','Samuel Adekugbe','Richie Laryea','Derek Cornelius','Moïse Bombito','Kamal Miller','Stephen Eustáquio','Ismaël Koné','Jonathan Osorio','Jacob Shaffelburg','Mathieu Choinière','Niko Sigur','Tajon Buchanan','Liam Millar','Cyle Larin','Jonathan David']],
+  ['BIH','🇧🇦','Bosnia y Herzegovina',['Nikola Vasilj','Amar Dedić','Sead Kolašinac','Tarik Muharemović','Nihad Mujakić','Nikola Katić','Amir Hadžiahmetović','Benjamin Tahirović','Armin Gigović','Ivan Šunjić','Ivan Bašić','Dženis Burnić','Esmir Bajraktarević','Amar Memić','Ermedin Demirović','Edin Džeko','Samed Baždar','Haris Tabaković']],
+  ['QAT','🇶🇦','Qatar',['Meshaal Barsham','Sultan Albrake','Lucas Mendes','Homam Ahmed','Boualem Khoukhi','Pedro Miguel','Tarek Salman','Mohammed Mannai','Karim Boudiaf','Assim Madibo','Hamed Fatehi','Mohammed Waad','Abdulaziz Hatem','Hassan Al-Haydos','Edmilson Junior','Akram Hassan Afif','Ahmed Al-Ganehi','Almoez Ali']],
+  ['SUI','🇨🇭','Suiza',['Gregor Kobel','Yvon Mvogo','Manuel Akanji','Ricardo Rodríguez','Nico Elvedi','Aurèle Amenda','Silvan Widmer','Granit Xhaka','Denis Zakaria','Remo Freuler','Fabian Rieder','Ardon Jashari','Johan Manzambi','Michel Aebischer','Breel Embolo','Ruben Vargas','Dan Ndoye','Zeki Amdouni']],
+
+  // GRUPO C
+  ['BRA','🇧🇷','Brasil',['Alisson','Bento','Marquinhos','Éder Militão','Gabriel Magalhães','Danilo','Wesley','Lucas Paquetá','Casemiro','Bruno Guimarães','Luiz Henrique','Vinícius Júnior','Rodrygo','João Pedro','Matheus Cunha','Gabriel Martinelli','Raphinha','Estêvão']],
+  ['MAR','🇲🇦','Marruecos',['Yassine Bounou','Munir El Kajoui','Achraf Hakimi','Noussair Mazraoui','Nayef Aguerd','Romain Saïss','Jawad El Yamiq','Adam Masina','Sofyan Amrabat','Azzedine Ounahi','Eliesse Ben Seghir','Bilal El Khannouss','Ismael Saibari','Youssef En-Nesyri','Abde Ezzalzouli','Soufiane Rahimi','Brahim Díaz','Ayoub El Kaabi']],
+  ['HAI','🇭🇹','Haití',['Johny Placide','Carlens Arcus','Martin Expérience','Jean-Kevin Duverne','Ricardo Adé','Duke Lacroix','Garven Metusala','Hannes Delcroix','Leverton Pierre','Danley Jean Jacques','Jean-Ricner Bellegarde','Christopher Attys','Derrick Etienne Jr.','Josué Casimir','Ruben Providence','Duckens Nazon','Louicius Deedson','Frantzdy Pierrot']],
+  ['SCO','🏴󠁧󠁢󠁳󠁣󠁴󠁿','Escocia',['Angus Gunn','Jack Hendry','Kieran Tierney','Aaron Hickey','Andrew Robertson','Scott McKenna','John Souttar','Anthony Ralston','Grant Hanley','Scott McTominay','Billy Gilmour','Lewis Ferguson','Ryan Christie','Kenny McLean','John McGinn','Lyndon Dykes','Che Adams','Ben Gannon-Doak']],
+
+  // GRUPO D
+  ['USA','🇺🇸','USA',['Matt Freese','Chris Richards','Tim Ream','Mark McKenzie','Alex Freeman','Antonee Robinson','Tyler Adams','Tanner Tessmann','Weston McKennie','Cristian Roldan','Timothy Weah','Diego Luna','Malik Tillman','Christian Pulisic','Brenden Aaronson','Ricardo Pepi','Haji Wright','Folarin Balogun']],
+  ['PAR','🇵🇾','Paraguay',['Roberto Fernández','Orlando Gill','Gustavo Gómez','Fabián Balbuena','Juan José Cáceres','Omar Alderete','Junior Alonso','Mathías Villasanti','Diego Gómez','Damián Bobadilla','Andrés Cubas','Matías Galarza Fonda','Julio Enciso','Alejandro Romero Gamarra','Miguel Almirón','Ramón Sosa','Ángel Romero','Antonio Sanabria']],
+  ['AUS','🇦🇺','Australia',['Mathew Ryan','Joe Gauci','Harry Souttar','Alessandro Circati','Jordan Bos','Aziz Behich','Cameron Burgess','Lewis Miller','Milos Degenek','Jackson Irvine','Riley McGree',"Aiden O'Neill",'Connor Metcalfe','Patrick Yazbek','Craig Goodwin','Kusini Yengi','Nestory Irankunda','Mohamed Touré']],
+  ['TUR','🇹🇷','Türkiye',['Uğurcan Çakır','Mert Müldür','Zeki Çelik','Abdülkerim Bardakcı','Çağlar Söyüncü','Merih Demiral','Ferdi Kadıoğlu','Kaan Ayhan','İsmail Yüksek','Hakan Çalhanoğlu','Orkun Kökçü','Arda Güler','İrfan Can Kahveci','Yunus Akgün','Can Uzun','Barış Alper Yılmaz','Kerem Aktürkoğlu','Kenan Yıldız']],
+
+  // GRUPO E
+  ['GER','🇩🇪','Alemania',['Marc-André ter Stegen','Jonathan Tah','David Raum','Nico Schlotterbeck','Antonio Rüdiger','Waldemar Anton','Ridle Baku','Maximilian Mittelstädt','Joshua Kimmich','Florian Wirtz','Felix Nmecha','Leon Goretzka','Jamal Musiala','Serge Gnabry','Kai Havertz','Leroy Sané','Karim Adeyemi','Nick Woltemade']],
+  ['CUW','🇨🇼','Curazao',['Eloy Room','Armando Obispo','Sherel Floranus','Juriën Gaari','Joshua Brenet','Roshon van Eijma','Shurandy Sambo','Livano Comenencia','Godfried Roemeratoe','Juninho Bacuna','Leandro Bacuna','Tahith Chong','Kenji Gorré','Jearl Margaritha','Jürgen Locadia','Jeremy Antonisse','Gervane Kastaneer','Sontje Hansen']],
+  ['CIV','🇨🇮','Costa de Marfil',['Yahia Fofana','Ghislain Konan','Wilfried Singo','Odilon Kossounou','Evan Ndicka','Willy Boly','Emmanuel Agbadou','Ousmane Diomande','Franck Kessié','Seko Fofana','Ibrahim Sangaré','Jean-Philippe Gbamin','Amad Diallo','Sébastien Haller','Simon Adingra','Yan Diomande','Evann Guessand','Oumar Diakité']],
+  ['ECU','🇪🇨','Ecuador',['Hernán Galíndez','Gonzalo Valle','Piero Hincapié','Pervis Estupiñán','Willian Pacho','Ángelo Preciado','Joel Ordóñez','Moisés Caicedo','Alan Franco','Kendry Páez','Pedro Vite','John Veboah','Leonardo Campana','Gonzalo Plata','Nilson Angulo','Alan Minda','Kevin Rodríguez','Enner Valencia']],
+
+  // GRUPO F
+  ['NED','🇳🇱','Países Bajos',['Bart Verbruggen','Virgil van Dijk','Micky van de Ven','Jurriën Timber','Denzel Dumfries','Nathan Aké','Jeremie Frimpong','Jan Paul van Hecke','Tijjani Reijnders','Ryan Gravenberch','Teun Koopmeiners','Frenkie de Jong','Xavi Simons','Justin Kluivert','Memphis Depay','Donyell Malen','Wout Weghorst','Cody Gakpo']],
+  ['JPN','🇯🇵','Japón',['Zion Suzuki','Henry Heroki Mochizuki','Ayumu Seko','Junnosuke Suzuki','Shogo Taniguchi','Tsuyoshi Watanabe','Kaishu Sano','Yuki Soma','Ao Tanaka','Daichi Kamada','Takefusa Kubo','Ritsu Doan','Keito Nakamura','Takumi Minamino','Shuto Machino','Junya Ito','Koki Ogawa','Ayase Ueda']],
+  ['SWE','🇸🇪','Suecia',['Viktor Johansson','Isak Hien','Gabriel Gudmundsson','Emil Holm','Victor Nilsson Lindelöf','Gustaf Lagerbielke','Lucas Bergvall','Hugo Larsson','Jesper Karlström','Yasin Ayari','Mattias Svanberg','Daniel Svensson','Ken Sema','Roony Bardghji','Dejan Kulusevski','Anthony Elanga','Alexander Isak','Viktor Gyökeres']],
+  ['TUN','🇹🇳','Túnez',['Bechir Ben Saïd','Aymen Dahmen','Yan Valery','Montassar Talbi','Yassine Meriah','Ali Abdi','Dylan Bronn','Ellyes Skhiri','Aïssa Laïdouni','Ferjani Sassi','Mohamed Ali Ben Romdhane','Hannibal Mejbri','Elias Achouri','Elias Saad','Hazem Mastouri','Ismaël Gharbi','Sayfallah Ltaief','Naïm Sliti']],
+
+  // GRUPO G
+  ['BEL','🇧🇪','Bélgica',['Thibaut Courtois','Arthur Theate','Timothy Castagne','Zeno Debast','Brandon Mechele','Maxim De Cuyper','Thomas Meunier','Youri Tielemans','Amadou Onana','Nicolas Raskin','Alexis Saelemaekers','Hans Vanaken','Kevin De Bruyne','Jérémy Doku','Charles De Ketelaere','Leandro Trossard','Loïs Openda','Romelu Lukaku']],
+  ['EGY','🇪🇬','Egipto',['Mohamed Elshenawy','Mohamed Hany','Mohamed Hamdy','Yasser Ibrahim','Khaled Sobhi','Ramy Rabia','Hossam Abdelmaguid','Ahmed Fatouh','Marwan Attia','Zizo','Hamdy Fathy','Mohanad Lasheen','Emam Ashour','Osama Faisal','Mohamed Salah','Mostafa Mohamed','Trezeguet','Omar Marmoush']],
+  ['IRN','🇮🇷','Irán',['Alireza Beiranvand','Morteza Pouraliganji','Ehsan Hajsafi','Milad Mohammadi','Shojae Khalilzadeh','Ramin Rezaeian','Hossein Kanaani','Sadegh Moharrami','Saleh Hardani','Saeed Ezatolahi','Saman Ghoddos','Omid Noorafkan','Roozbeh Cheshmi','Mohammad Mohebi','Sardar Azmoun','Mehdi Taremi','Alireza Jahanbakhsh','Ali Gholizadeh']],
+  ['NZL','🇳🇿','Nueva Zelanda',['Max Crocombe','Alex Paulsen','Michael Boxall','Liberato Cacace','Tim Payne','Tyler Bindon','Francis de Vries','Finn Surman','Joe Bell','Sarpreet Singh','Ryan Thomas','Matthew Garbett','Marko Stamenić','Ben Old','Chris Wood','Elijah Just','Callum McCowatt','Kosta Barbarouses']],
+
+  // GRUPO H
+  ['ESP','🇪🇸','España',['Unai Simón','Robin Le Normand','Aymeric Laporte','Dean Huijsen','Pedro Porro','Dani Carvajal','Marc Cucurella','Martín Zubimendi','Rodri','Pedri','Fabián Ruiz','Mikel Merino','Lamine Yamal','Dani Olmo','Nico Williams','Ferran Torres','Álvaro Morata','Mikel Oyarzabal']],
+  ['CPV','🇨🇻','Cabo Verde',['Vozinha','Logan Costa','Pico','Diney','Steven Moreira','Wagner Pina','João Paulo','Yannick Semedo','Kevin Pina','Patrick Andrade','Jamiro Monteiro','Deroy Duarte','Garry Rodrigues','Jovane Cabral','Ryan Mendes','Dailon Livramento','Willy Semedo','Bébé']],
+  ['KSA','🇸🇦','Arabia Saudita',['Nawaf Alaqidi','Abdulrahman Alsanbi','Saud Abdulhamid','Nawaf Buwashl','Jehad Thikri','Moteb Alharbi','Hassan Altambakti','Musab Aljuwayr','Ziyad Aljohani','Abdullah Alkhaibari','Nasser Aldawsari','Saleh Abu Alshamat','Marwan Alsahafi','Salem Aldawsari','Abdulrahman Alobud','Feras Albrikan','Saleh Alshehri','Abdullah Alhamdan']],
+  ['URU','🇺🇾','Uruguay',['Sergio Rochet','Santiago Mele','Ronald Araújo','José María Giménez','Sebastián Cáceres','Mathías Olivera','Guillermo Varela','Nahitan Nández','Federico Valverde','Giorgian De Arrascaeta','Rodrigo Bentancur','Manuel Ugarte','Nicolás De La Cruz','Maxi Araújo','Darwin Núñez','Federico Viñas','Rodrigo Aguirre','Facundo Pellistri']],
+
+  // GRUPO I
+  ['FRA','🇫🇷','Francia',['Mike Maignan','Théo Hernández','William Saliba','Jules Koundé','Ibrahima Konaté','Dayot Upamecano','Lucas Digne','Aurélien Tchouaméni','Eduardo Camavinga','Manu Koné','Adrien Rabiot','Michael Olise','Ousmane Dembélé','Bradley Barcola','Désiré Doué','Kingsley Coman','Hugo Ekitiké','Kylian Mbappé']],
+  ['SEN','🇸🇳','Senegal',['Édouard Mendy','Yehvann Diouf','Moussa Niakhaté','Abdoulaye Seck','Ismail Jakobs','El Hadji Malick Diouf','Kalidou Koulibaly','Idrissa Gana Gueye','Pape Matar Sarr','Pape Gueye','Habib Diarra','Lamine Camara','Sadio Mané','Ismaïla Sarr','Boulaye Dia','Iliman Ndiaye','Nicolas Jackson','Krepin Diatta']],
+  ['IRQ','🇮🇶','Irak',['Jalal Hassan','Rebin Sulaka','Hussein Ali','Akam Hashem','Merchas Doski','Zaid Tahseen','Manaf Younis','Zidane Iqbal','Amir Al-Ammari','Ibrahim Bayesh','Ali Jasim','Youssef Amyn','Aimar Sher','Marko Farji','Osama Rashid','Ali Al-Hamadi','Aymen Hussein','Mohanad Ali']],
+  ['NOR','🇳🇴','Noruega',['Ørjan Nyland','Julian Ryerson','Leo Østigård','Kristoffer Vassbakk Ajer','Marcus Holmgren Pedersen','David Møller Wolfe','Torbjørn Heggem','Morten Thorsby','Martin Ødegaard','Sander Berge','Andreas Schjelderup','Patrick Berg','Erling Haaland','Alexander Sørloth','Aron Dønnum','Jørgen Strand Larsen','Antonio Nusa','Oscar Bobb']],
+
+  // GRUPO J
+  ['ARG','🇦🇷','Argentina',['Emiliano Martínez','Nahuel Molina','Cristian Romero','Nicolás Otamendi','Nicolás Tagliafico','Leonardo Balerdi','Enzo Fernández','Alexis Mac Allister','Rodrigo De Paul','Exequiel Palacios','Leandro Paredes','Nico Paz','Franco Mastantuono','Nico González','Lionel Messi','Lautaro Martínez','Julián Álvarez','Giuliano Simeone']],
+  ['ALG','🇩🇿','Argelia',['Alexis Guendouz','Ramy Bensebaini','Youcef Atal','Rayan Aït-Nouri','Mohamed Amine Tougai','Aïssa Mandi','Ismaël Bennacer','Houssem Aouar','Hicham Boudaoui','Ramiz Zerrouki','Nabil Bentaleb','Farès Chaïbi','Riyad Mahrez','Saïd Benrahma','Anis Hadj Moussa','Amine Gouiri','Baghdad Bounedjah','Mohammed Amoura']],
+  ['AUT','🇦🇹','Austria',['Alexander Schlager','Patrick Pentz','David Alaba','Kevin Danso','Philipp Lienhart','Stefan Posch','Phillipp Mwene','Alexander Prass','Xaver Schlager','Marcel Sabitzer','Konrad Laimer','Florian Grillitsch','Nicolas Seiwald','Romano Schmid','Patrick Wimmer','Christoph Baumgartner','Michael Gregoritsch','Marko Arnautović']],
+  ['JOR','🇯🇴','Jordania',['Yazeed Abulaila','Ihsan Haddad','Mohammad Abu Hashish','Yazan Al-Arab','Abdallah Nasib','Saleem Obaid','Mohammad Abualnadi','Ibrahim Saadeh','Nizar Al-Rashdan','Noor Al-Rawabdeh','Mohannad Abu Taha','Amer Jamous','Mousa Al-Taamari','Yazan Al-Naimat','Mahmoud Al-Mardi','Ali Olwan','Mohammad Abu Zrayq','Ibrahim Sabra']],
+
+  // GRUPO K
+  ['POR','🇵🇹','Portugal',['Diogo Costa','José Sá','Rúben Dias','João Cancelo','Diogo Dalot','Nuno Mendes','Gonçalo Inácio','Bernardo Silva','Bruno Fernandes','Rúben Neves','Vitinha','João Neves','Cristiano Ronaldo','Francisco Trincão','João Félix','Gonçalo Ramos','Pedro Neto','Rafael Leão']],
+  ['COD','🇨🇩','R.D. Congo',['Lionel Mpasi','Aaron Wan-Bissaka','Axel Tuanzebe','Arthur Masuaku','Chancel Mbemba','Joris Kayembe','Charles Pickel','Ngalayel Mukau','Edo Kayembe','Samuel Moutoussamy','Noah Sadiki','Théo Bongonda','Meschack Elia','Yoane Wissa','Brian Cipenga','Fiston Mayele','Cédric Bakambu','Nathanaël Mbuku']],
+  ['UZB','🇺🇿','Uzbekistán',['Utkir Yusupov','Farrukh Sayfiev','Sherzod Nasrullaev','Umar Eshmurodov','Husniddin Aliqulov','Rustam Ashurmatov','Khojiakbar Alijonov','Abdukodir Khusanov','Odiljon Hamrobekov','Otabek Shukurov','Jamshid Iskanderov','Azizbek Turgunboev','Khojimat Erkinov','Eldor Shomurodov','Oston Urunov','Jaloliddin Masharipov','Igor Sergeev','Abbosbek Fayzullayev']],
+  ['COL','🇨🇴','Colombia',['Camilo Vargas','David Ospina','Davinson Sánchez','Yerry Mina','Daniel Muñoz','Johan Mojica','Jhon Lucumí','Santiago Arias','Jefferson Lerma','Kevin Castaño','Richard Ríos','James Rodríguez','Juan Fernando Quintero','Jorge Carrascal','Jhon Arias','Jhon Córdoba','Luis Suárez','Luis Díaz']],
+
+  // GRUPO L
+  ['ENG','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Inglaterra',['Jordan Pickford','John Stones','Marc Guéhi','Ezri Konsa','Trent Alexander-Arnold','Reece James','Dan Burn','Jordan Henderson','Declan Rice','Jude Bellingham','Cole Palmer','Morgan Rogers','Anthony Gordon','Phil Foden','Bukayo Saka','Harry Kane','Marcus Rashford','Ollie Watkins']],
+  ['CRO','🇭🇷','Croacia',['Dominik Livaković','Duje Ćaleta-Car','Joško Gvardiol','Josip Stanišić','Luka Vušković','Josip Šutalo','Kristijan Jakić','Luka Modrić','Mateo Kovačić','Martin Baturina','Lovro Majer','Mario Pašalić','Petar Sučić','Ivan Perišić','Marco Pašalić','Ante Budimir','Andrej Kramarić','Franjo Ivanović']],
+  ['GHA','🇬🇭','Ghana',['Lawrence Ati Zigi','Tariq Lamptey','Mohammed Salisu','Alidu Seidu','Alexander Djiku','Gideon Mensah','Caleb Yirenkyi','Abdul Issahaku Fatawu','Thomas Partey','Salis Abdul Samed','Kamaldeen Sulemana','Mohammed Kudus','Iñaki Williams','Jordan Ayew','André Ayew','Joseph Paintsil','Osman Bukari','Antoine Semenyo']],
+  ['PAN','🇵🇦','Panamá',['Orlando Mosquera','Luis Mejía','Fidel Escobar','Andrés Andrade','Michael Amir Murillo','Eric Davis','José Córdoba','César Blackman','Cristian Martínez','Aníbal Godoy','Adalberto Carrasquilla','Edgar Bárcenas','Carlos Harvey','Ismael Díaz','José Fajardo','José Luis Rodríguez','Alberto Quintero','Cecilio Waterman']]
+];
+
+// Build lookup map
+const TEAM_MAP = {};
+TEAMS_DATA.forEach(([code,flag,name,players])=>{ TEAM_MAP[code]={code,flag,name,players}; });
+
+// Cargar personalizaciones locales
+try {
+  const savedTeams = localStorage.getItem(STORAGE_TEAMS_KEY);
+  if(savedTeams) {
+    const p = JSON.parse(savedTeams);
+    if(Array.isArray(p)) {
+      p.forEach(savedTeam => {
+        const matchData = TEAMS_DATA.find(t => t[0] === savedTeam[0]);
+        if(matchData) matchData[3] = savedTeam[3];
+        if(TEAM_MAP[savedTeam[0]]) TEAM_MAP[savedTeam[0]].players = savedTeam[3];
+      });
+    }
+  }
+} catch(e){}
+
+let ALL_STICKERS = [];
+function buildAllStickers() {
+  ALL_STICKERS = [
+    ...FWC, ...CC,
+    ...TEAMS_DATA.flatMap(([code,flag,name,players])=>mkT(code,flag,name,players)),
+  ];
+}
+buildAllStickers(); // inicializar
+
+// ─── Views: 'overview' | 'group:X' | 'team:CODE' | 'edit:CODE' | 'special:FWC|CC'
+let S = {
+  col: {},
+  view: 'overview',
+  filter: 'all',
+  search: '',
+  showDupes: false,
+  showNeeds: false,
+  resetConfirm: false,
+  copied: null,
+};
+
+// ─── localStorage ──────────────────────────────────────────────
+function loadLocal(){
+  try{ const r=localStorage.getItem(STORAGE_KEY); if(r) return JSON.parse(r); }catch(e){}
+  return null;
+}
+function saveLocal(){
+  try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(S.col)); }catch(e){}
+}
+async function saveAll(){
+  saveLocal();
+  uploadToDrive();
+  showToast();
+}
+
+// ─── Toast ──────────────────────────────────────────────────────
+let _tt;
+function showToast(msg='✓ Guardado'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(_tt);
+  _tt=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+// ─── Drive ──────────────────────────────────────────────────────
+let driveReady=false,tokenClient=null,driveToken=null,driveFileId=null;
+function gapiLoaded(){
+  gapi.load('client',async()=>{
+    await gapi.client.init({apiKey:GDRIVE_CFG.API_KEY,discoveryDocs:['https://www.googleapis.com/discovery/v1/apis/drive/v3/rest']});
+    driveReady=true;
+    const saved=sessionStorage.getItem('pToken');
+    if(saved){ driveToken=saved; gapi.client.setToken({access_token:driveToken}); await downloadFromDrive(); }
+    renderDriveWidget();
+  });
+}
+function gisLoaded(){
+  tokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:GDRIVE_CFG.CLIENT_ID,scope:GDRIVE_CFG.SCOPE,
+    callback:async(resp)=>{
+      if(resp.error){ console.error('GIS error:',resp); return; }
+      driveToken=resp.access_token;
+      sessionStorage.setItem('pToken',driveToken);
+      gapi.client.setToken({access_token:driveToken});
+      await downloadFromDrive();
+      renderDriveWidget();
+      showToast('☁ Drive conectado');
+    },
+  });
+}
+function driveAction(){
+  if(driveToken){
+    google.accounts.oauth2.revoke(driveToken,()=>{});
+    driveToken=null; driveFileId=null;
+    sessionStorage.removeItem('pToken');
+    gapi.client.setToken(null);
+    renderDriveWidget();
+  } else {
+    if(!tokenClient){ alert('SDK de Google aún cargando…'); return; }
+    tokenClient.requestAccessToken({prompt:''});
+  }
+}
+function renderDriveWidget(){
+  const dot=document.getElementById('driveDot');
+  const user=document.getElementById('driveUser');
+  const btn=document.getElementById('driveCta');
+  if(!dot) return;
+  if(driveToken){
+    dot.classList.add('on');
+    user.textContent='☁ Sync';
+    btn.textContent='Desconectar';
+    btn.style.color='var(--muted)';
+    btn.style.borderColor='var(--border)';
+  } else {
+    dot.classList.remove('on');
+    user.textContent='Sin sync';
+    btn.textContent='☁ Drive';
+    btn.style.color='#4285F4';
+    btn.style.borderColor='rgba(66,133,244,.4)';
+  }
+}
+async function uploadToDrive(){
+  if(!driveToken||!driveReady) return;
+  try{
+    if(!driveFileId){
+      const list=await gapi.client.drive.files.list({spaces:'appDataFolder',fields:'files(id)',q:`name='${GDRIVE_CFG.FILENAME}'`});
+      const files=list.result.files;
+      if(files&&files.length) driveFileId=files[0].id;
+    }
+    const content=JSON.stringify(S.col);
+    const boundary='panini26_b';
+    const metaJson=driveFileId?'{}':JSON.stringify({name:GDRIVE_CFG.FILENAME,parents:['appDataFolder']});
+    const body=`\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n`+metaJson+`\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n`+content+`\r\n--${boundary}--`;
+    const method=driveFileId?'PATCH':'POST';
+    const url=driveFileId?`https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart&fields=id`:`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id`;
+    const resp=await fetch(url,{method,headers:{'Authorization':`Bearer ${driveToken}`,'Content-Type':`multipart/related; boundary="${boundary}"`},body});
+    if(!resp.ok) return;
+    const data=await resp.json();
+    if(data.id) driveFileId=data.id;
+  } catch(err){ console.error('uploadToDrive:',err); }
+}
+async function downloadFromDrive(){
+  if(!driveToken||!driveReady) return;
+  try{
+    const list=await gapi.client.drive.files.list({spaces:'appDataFolder',fields:'files(id)',q:`name='${GDRIVE_CFG.FILENAME}'`});
+    const files=list.result.files;
+    if(!files||!files.length) return;
+    driveFileId=files[0].id;
+    const resp=await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`,{headers:{'Authorization':`Bearer ${driveToken}`}});
+    if(!resp.ok) return;
+    const data=await resp.json();
+    if(data&&typeof data==='object'){ S.col=data; saveLocal(); renderAll(); }
+  } catch(err){ console.error('downloadFromDrive:',err); }
+}
+
+// ─── Stats ──────────────────────────────────────────────────────
+function getStats(list){
+  list=list||ALL_STICKERS;
+  const total=list.length;
+  const have=list.filter(s=>(S.col[s.id]||0)>=1).length;
+  const dupes=list.reduce((sum,s)=>sum+Math.max(0,(S.col[s.id]||0)-1),0);
+  return{total,have,need:total-have,dupes,pct:Math.round(have/total*100)||0};
+}
+function getTeamStickers(code){
+  return ALL_STICKERS.filter(s=>s.section===code);
+}
+function getTeamStats(code){
+  return getStats(getTeamStickers(code));
+}
+function getGroupStats(groupId){
+  const codes=GROUPS[groupId];
+  const list=ALL_STICKERS.filter(s=>codes.includes(s.section));
+  return getStats(list);
+}
+
+// ─── Actions ────────────────────────────────────────────────────
+function toggle(id){
+  const cur=S.col[id]||0;
+  if(cur===0) S.col[id]=1; else delete S.col[id];
+  saveAll(); renderSmart();
+}
+function addDupe(id){
+  S.col[id]=(S.col[id]||0)+1;
+  saveAll(); renderSmart();
+}
+function remDupe(id){
+  const cur=S.col[id]||0; if(cur<=0) return;
+  if(cur===1) delete S.col[id]; else S.col[id]=cur-1;
+  saveAll(); renderSmart();
+}
+function resetAll(){ S.col={}; S.resetConfirm=false; saveAll(); renderAll(); }
+
+// Smart render: actualiza el contenido reactivo
+function renderSmart(){
+  const mainEl=document.getElementById('mainContent');
+  if(!mainEl) return;
+  
+  const activeEl = document.activeElement;
+  const isSearch = activeEl && activeEl.id === 'searchInput';
+  let cursorStart = 0, cursorEnd = 0;
+  if (isSearch) {
+    try { cursorStart = activeEl.selectionStart; cursorEnd = activeEl.selectionEnd; } catch(e){}
+  }
+
+  const v=S.view;
+  if(v==='overview') mainEl.innerHTML=renderOverview();
+  else if(v.startsWith('group:')) mainEl.innerHTML=renderGroupView(v.split(':')[1]);
+  else if(v.startsWith('team:')) mainEl.innerHTML=renderTeamView(v.split(':')[1]);
+  else if(v.startsWith('edit:')) mainEl.innerHTML=renderEditTeam(v.split(':')[1]);
+  else if(v.startsWith('special:')) mainEl.innerHTML=renderSpecialView(v.split(':')[1]);
+  else mainEl.innerHTML=renderOverview();
+  
+  updateHeaderSub();
+  renderNavTabs();
+  document.getElementById('resetZone').innerHTML=resetZoneHtml();
+
+  if (isSearch) {
+    const newSearch = document.getElementById('searchInput');
+    if (newSearch) {
+      newSearch.focus();
+      try { newSearch.setSelectionRange(cursorStart, cursorEnd); } catch(e){}
+    }
+  }
+}
+
+async function copyList(type){
+  try{
+    let text;
+    if(type==='need'){
+      const ids=ALL_STICKERS.filter(s=>!S.col[s.id]).map(s=>s.id).join(', ');
+      text=`Faltantes (${ALL_STICKERS.filter(s=>!S.col[s.id]).length}):\n${ids}`;
+    } else {
+      const dupes=ALL_STICKERS.filter(s=>(S.col[s.id]||0)>=2);
+      text=`Repetidas (${dupes.length}):\n${dupes.map(s=>`${s.id} ×${S.col[s.id]-1}`).join(', ')}`;
+    }
+    await navigator.clipboard.writeText(text);
+    S.copied=type; renderSmart();
+    setTimeout(()=>{ S.copied=null; renderSmart(); },2000);
+  } catch(e){}
+}
+
+// ─── Edit Teams ─────────────────────────────────────────────────
+function saveTeamEdit(code) {
+  const list = document.getElementById('edit-list');
+  const inputs = list.querySelectorAll('.edit-player-input');
+  const newPlayers = Array.from(inputs).map(inp => inp.value.trim() || 'Jugador');
+  
+  TEAM_MAP[code].players = newPlayers;
+  const tData = TEAMS_DATA.find(t => t[0] === code);
+  if(tData) tData[3] = newPlayers;
+  
+  localStorage.setItem(STORAGE_TEAMS_KEY, JSON.stringify(TEAMS_DATA));
+  buildAllStickers(); // Regenerar los stickers
+  
+  showToast('Equipo actualizado');
+  goTo('team:' + code);
+}
+
+function exportTeamsData() {
+  const area = document.getElementById('export-area');
+  let js = `const TEAMS_DATA = [\n`;
+  TEAMS_DATA.forEach(t => {
+    js += `  ['${t[0]}','${t[1]}','${t[2]}',${JSON.stringify(t[3])}],\n`;
+  });
+  js += `];`;
+  area.value = js;
+  area.style.display = 'block';
+  area.select();
+  document.execCommand('copy');
+  showToast('✓ Código JS Copiado');
+}
+
+// ─── Navigation ─────────────────────────────────────────────────
+function goTo(view){ S.view=view; S.filter='all'; S.search=''; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+// ─── Render nav tabs ────────────────────────────────────────────
+function renderNavTabs(){
+  const el=document.getElementById('navTabs'); if(!el) return;
+  const tabs=[
+    {id:'overview', flag:'⚽', label:'TODO'},
+    {id:'special:FWC', flag:'🌍', label:'FWC'},
+    {id:'special:CC', flag:'🥤', label:'CC'},
+    ...Object.keys(GROUPS).map(g=>({id:`group:${g}`,flag:`Grupo`,label:g,isGroup:true})),
+  ];
+  el.innerHTML=tabs.map(tab=>{
+    const active=S.view===tab.id||S.view.startsWith(tab.id);
+    let pct=0,done=false;
+    if(tab.id==='overview'){ const st=getStats(); pct=st.pct; done=st.pct===100; }
+    else if(tab.id==='special:FWC'){ const st=getStats(FWC); pct=st.pct; done=st.pct===100; }
+    else if(tab.id==='special:CC'){ const st=getStats(CC); pct=st.pct; done=st.pct===100; }
+    else if(tab.isGroup){ const g=tab.label; const st=getGroupStats(g); pct=st.pct; done=st.pct===100; }
+    return `<button class="nav-tab${active?' active':''}${done&&!active?' done':''}" onclick="goTo('${tab.id}')">
+      <span class="tab-flag">${tab.isGroup?tab.label:tab.flag}</span>
+      <span class="tab-code">${tab.isGroup?'GRP '+tab.label:tab.label}</span>
+      <div class="tab-prog"><div class="tab-prog-fill" style="width:${pct}%"></div></div>
+    </button>`;
+  }).join('');
+}
+
+// ─── Sticker card ────────────────────────────────────────────────
+function stickerCard(s){
+  const count=S.col[s.id]||0;
+  const isCC=s.section==='CC';
+  let bg='var(--bg-card)',brd='var(--border)',idClr='var(--muted)',idBg='var(--bg-el)',nameClr='var(--muted)';
+  if(count>=2){ bg='var(--gold-bg)'; brd='var(--gold-brd)'; idClr='var(--gold)'; idBg='var(--gold-bg)'; nameClr='var(--text)'; }
+  else if(count===1){ bg='var(--green-bg)'; brd='var(--green-brd)'; idClr='var(--green)'; idBg='var(--green-bg)'; nameClr='var(--text)'; }
+  else if(s.foil){ bg='var(--foil-bg)'; brd='var(--foil-brd)'; idClr='var(--foil)'; idBg='var(--foil-bg)'; }
+  else if(isCC){ bg='var(--red-bg)'; brd='var(--red-brd)'; idClr='var(--red)'; idBg='var(--red-bg)'; }
+  const icon=count>=1?'✓':s.foil?'⭐':isCC?'🥤':'';
+  return `<div onclick="toggle('${esc(s.id)}')" style="background:${bg};border:1px solid ${brd};border-radius:9px;padding:9px 10px;cursor:pointer;user-select:none;transition:border-color .1s,background .1s;position:relative;min-height:72px;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <span style="font-size:10px;font-weight:600;color:${idClr};font-family:var(--mono);background:${idBg};padding:1px 6px;border-radius:4px;">${esc(s.id)}</span>
+      <span style="font-size:12px;">${icon}</span>
+    </div>
+    <div style="font-size:11px;color:${nameClr};line-height:1.3;font-weight:${count>=1?500:400};flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">${esc(s.name)}</div>
+    ${count>=1?`<div onclick="event.stopPropagation();" style="display:flex;align-items:center;gap:4px;margin-top:6px;">
+      <button onclick="remDupe('${esc(s.id)}')" style="width:22px;height:22px;border-radius:5px;background:var(--bg-el);border:1px solid var(--border);font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;line-height:1;cursor:pointer;">−</button>
+      <span style="font-size:12px;font-weight:600;color:${count>=2?'var(--gold)':'var(--green)'};min-width:20px;text-align:center;font-family:var(--mono);">${count}</span>
+      <button onclick="addDupe('${esc(s.id)}')" style="width:22px;height:22px;border-radius:5px;background:var(--bg-el);border:1px solid var(--border);font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;line-height:1;cursor:pointer;">+</button>
+      ${count>=2?`<span style="font-size:10px;color:var(--gold);font-family:var(--mono);">+${count-1}</span>`:''}
+    </div>`:''}
+  </div>`;
+}
+
+// ─── Components ────────────────────────────────────────────────
+function filteredStickers(list){
+  if(S.search){
+    const q=S.search.toLowerCase();
+    list=list.filter(s=>s.id.toLowerCase().includes(q)||s.name.toLowerCase().includes(q));
+  }
+  if(S.filter==='have') list=list.filter(s=>(S.col[s.id]||0)>=1);
+  if(S.filter==='need') list=list.filter(s=>!S.col[s.id]);
+  if(S.filter==='dupe') list=list.filter(s=>(S.col[s.id]||0)>=2);
+  return list;
+}
+
+function filterBar(){
+  return ['all','have','need','dupe'].map((v,i)=>{
+    const labels=['Todas','Tengo','Faltan','Repetidas'];
+    const on=S.filter===v;
+    return `<button onclick="S.filter='${v}';renderSmart();" style="padding:6px 13px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid ${on?'var(--green-brd)':'var(--border)'};background:${on?'var(--green-bg)':'transparent'};color:${on?'var(--green)':'var(--muted)'};transition:all .15s;white-space:nowrap;cursor:pointer;font-family:var(--font);">${labels[i]}</button>`;
+  }).join('');
+}
+
+function handleSearch(val){
+  S.search = val; renderSmart();
+}
+
+function searchBar(){
+  return `<input type="text" id="searchInput" class="search-box" placeholder="Buscar por nombre o código…" value="${esc(S.search)}"
+    oninput="handleSearch(this.value)"
+    onfocus="this.style.borderColor='var(--blue)'"
+    onblur="this.style.borderColor='var(--border)'"/>`;
+}
+
+function miniStats(st){
+  const items=[
+    {l:'TENGO',v:st.have,c:'var(--green)',bg:'var(--green-bg)',brd:'var(--green-brd)'},
+    {l:'FALTAN',v:st.need,c:'var(--red)',bg:'var(--red-bg)',brd:'var(--red-brd)'},
+    {l:'REPETIDAS',v:st.dupes,c:'var(--gold)',bg:'var(--gold-bg)',brd:'var(--gold-brd)'},
+    {l:'%',v:st.pct+'%',c:'var(--blue)',bg:'var(--blue-bg)',brd:'var(--blue-brd)'},
+  ];
+  return `<div class="stats-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
+    ${items.map(({l,v,c,bg,brd})=>`<div style="background:${bg};border:1px solid ${brd};border-radius:12px;padding:11px 13px;">
+      <div style="font-size:9px;color:${c};font-weight:600;letter-spacing:.1em;font-family:var(--mono);margin-bottom:3px;">${l}</div>
+      <div style="font-size:26px;font-weight:800;color:${c};font-family:var(--title);line-height:1;">${v}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function progressBar(pct){
+  return `<div style="background:var(--bg-el);border-radius:99px;height:4px;margin-bottom:16px;overflow:hidden;">
+    <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--green),#10b981);border-radius:99px;transition:width .6s ease;"></div>
+  </div>`;
+}
+
+function panelButtons(st){
+  const dupes=ALL_STICKERS.filter(s=>(S.col[s.id]||0)>=2);
+  const needs=ALL_STICKERS.filter(s=>!S.col[s.id]);
+  return `<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+    <button onclick="S.showDupes=!S.showDupes;renderSmart();" style="font-size:12px;padding:6px 13px;border-radius:8px;font-family:var(--font);font-weight:500;transition:all .15s;background:${S.showDupes?'var(--gold-bg)':'transparent'};color:var(--gold);border:1px solid ${S.showDupes?'var(--gold-brd)':'var(--border)'};cursor:pointer;">
+      ${S.showDupes?'▾':'▸'} Repetidas (${st.dupes})</button>
+    <button onclick="S.showNeeds=!S.showNeeds;renderSmart();" style="font-size:12px;padding:6px 13px;border-radius:8px;font-family:var(--font);font-weight:500;transition:all .15s;background:${S.showNeeds?'var(--red-bg)':'transparent'};color:var(--red);border:1px solid ${S.showNeeds?'var(--red-brd)':'var(--border)'};cursor:pointer;">
+      ${S.showNeeds?'▾':'▸'} Faltantes (${st.need})</button>
+  </div>
+  ${S.showDupes?`<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span style="font-size:13px;font-weight:600;">Repetidas · ${dupes.length} láminas, ${st.dupes} copias extra</span>
+      <button onclick="copyList('dupe')" style="font-size:11px;padding:4px 10px;border-radius:6px;font-family:var(--font);transition:all .15s;background:var(--gold-bg);color:${S.copied==='dupe'?'var(--green)':'var(--gold)'};border:1px solid ${S.copied==='dupe'?'var(--green-brd)':'var(--gold-brd)'};cursor:pointer;">${S.copied==='dupe'?'✓ Copiado':'Copiar lista'}</button>
+    </div>
+    ${dupes.length===0?'<p style="font-size:12px;color:var(--muted);">No tienes repetidas aún.</p>':
+      dupes.map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border-sub);">
+        <span style="font-size:12px;color:var(--muted);">${esc(s.flag)} <strong style="color:var(--text);font-family:var(--mono);font-size:11px;">${esc(s.id)}</strong> ${esc(s.name)}</span>
+        <span style="font-size:11px;font-weight:600;color:var(--gold);background:var(--gold-bg);padding:2px 8px;border-radius:20px;font-family:var(--mono);flex-shrink:0;margin-left:8px;">×${S.col[s.id]-1}</span>
+      </div>`).join('')}
+  </div>`:''}
+  ${S.showNeeds?`<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span style="font-size:13px;font-weight:600;">Faltantes · ${needs.length} láminas</span>
+      <button onclick="copyList('need')" style="font-size:11px;padding:4px 10px;border-radius:6px;font-family:var(--font);transition:all .15s;background:var(--red-bg);color:${S.copied==='need'?'var(--green)':'var(--red)'};border:1px solid ${S.copied==='need'?'var(--green-brd)':'var(--red-brd)'};cursor:pointer;">${S.copied==='need'?'✓ Copiado':'Copiar lista'}</button>
+    </div>
+    <div style="font-size:11px;color:var(--muted);line-height:2.2;font-family:var(--mono);">${needs.map(s=>esc(s.id)).join(' · ')}</div>
+  </div>`:''}`;
+}
+
+// ─── VIEWS ──────────────────────────────────────────────────────
+
+function renderOverview(){
+  const st=getStats();
+  let html=miniStats(st)+progressBar(st.pct)+panelButtons(st);
+  html+=`<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">${searchBar()}${filterBar()}</div>`;
+
+  if(S.search || S.filter !== 'all'){
+    const results=filteredStickers(ALL_STICKERS);
+    html+=`<div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-family:var(--mono);">${results.length} resultados</div>`;
+    html+=`<div class="sticker-grid">${results.map(stickerCard).join('')}</div>`;
+    return html;
+  }
+
+  // Special sections
+  html+=`<div style="margin-bottom:20px;">
+    <div style="font-family:var(--title);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;">SECCIONES ESPECIALES</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      ${[{id:'FWC',flag:'🌍',name:'Intro & Historia',list:FWC},{id:'CC',flag:'🥤',name:'Coca-Cola',list:CC}].map(sec=>{
+        const st=getStats(sec.list);
+        return `<div onclick="goTo('special:${sec.id}')" style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="font-size:24px;margin-bottom:6px;">${sec.flag}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">${sec.name}</div>
+          <div style="font-size:11px;color:var(--muted);font-family:var(--mono);">${st.have}/${st.total} · ${st.pct}%</div>
+          <div style="background:var(--bg-el);border-radius:99px;height:3px;margin-top:8px;overflow:hidden;"><div style="height:100%;width:${st.pct}%;background:var(--blue);transition:width .4s;"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+
+  // Groups overview
+  html+=`<div style="font-family:var(--title);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;">GRUPOS</div>`;
+  html+=`<div class="group-grid">`;
+  Object.entries(GROUPS).forEach(([g,codes])=>{
+    const gSt=getGroupStats(g);
+    html+=`<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div onclick="goTo('group:${g}')" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;transition:background .12s;" onmouseover="this.style.background='var(--bg-el)'" onmouseout="this.style.background='transparent'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-family:var(--title);font-size:22px;font-weight:800;color:var(--accent);">GRUPO ${g}</span>
+          <div style="width:60px;background:var(--bg-el);border-radius:99px;height:3px;overflow:hidden;"><div style="height:100%;width:${gSt.pct}%;background:${gSt.pct===100?'var(--green)':'var(--blue)'};"></div></div>
+        </div>
+        <span style="font-size:11px;color:var(--muted);font-family:var(--mono);">${gSt.have}/${gSt.total}</span>
+      </div>
+      <div style="padding:8px;">
+        ${codes.map(code=>{
+          const team=TEAM_MAP[code]; if(!team) return '';
+          const tSt=getTeamStats(code);
+          return `<div onclick="goTo('team:${code}')" style="display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer;transition:background .12s;" onmouseover="this.style.background='var(--bg-el)'" onmouseout="this.style.background='transparent'">
+            <span style="font-size:20px;flex-shrink:0;">${team.flag}</span>
+            <span style="font-size:13px;font-weight:500;color:var(--text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${team.name}</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <div style="width:40px;height:3px;background:var(--faint);border-radius:2px;overflow:hidden;"><div style="height:100%;width:${tSt.pct}%;background:${tSt.pct===100?'var(--green)':'var(--blue)'}; border-radius:2px;transition:width .3s;"></div></div>
+              <span style="font-size:10px;font-family:var(--mono);color:var(--muted);">${tSt.pct}%</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+function renderGroupView(groupId){
+  const codes=GROUPS[groupId];
+  const gSt=getGroupStats(groupId);
+  let html=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <button onclick="goTo('overview')" class="back-btn">← Volver</button>
+    <div>
+      <div style="font-family:var(--title);font-size:26px;font-weight:800;letter-spacing:.05em;color:var(--accent);">GRUPO ${groupId}</div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);">${gSt.have}/${gSt.total} láminas · ${gSt.pct}%</div>
+    </div>
+  </div>`;
+  html+=`<div style="background:var(--bg-el);border-radius:99px;height:4px;margin-bottom:16px;overflow:hidden;"><div style="height:100%;width:${gSt.pct}%;background:linear-gradient(90deg,var(--green),#10b981);border-radius:99px;transition:width .6s;"></div></div>`;
+  html+=`<div class="group-grid" style="margin-bottom:0;">`;
+  codes.forEach(code=>{
+    const team=TEAM_MAP[code]; if(!team) return;
+    const tSt=getTeamStats(code);
+    html+=`<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div onclick="goTo('team:${code}')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .12s;" onmouseover="this.style.background='var(--bg-el)'" onmouseout="this.style.background='transparent'">
+        <span style="font-size:28px;">${team.flag}</span>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:15px;font-weight:600;color:var(--text);">${team.name}</div>
+          <div style="font-size:10px;color:var(--muted);font-family:var(--mono);">${tSt.have}/${tSt.total} láminas</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:18px;font-weight:800;font-family:var(--title);color:${tSt.pct===100?'var(--green)':'var(--blue)'};">${tSt.pct}%</div>
+        </div>
+      </div>
+      <div style="padding:8px;">
+        ${getTeamStickers(code).slice(0,6).map(s=>{
+          const cnt=S.col[s.id]||0;
+          let col=cnt>=2?'var(--gold)':cnt===1?'var(--green)':s.foil?'var(--foil)':'var(--faint)';
+          return `<span onclick="goTo('team:${code}')" style="display:inline-block;font-size:9px;font-family:var(--mono);color:${col};padding:1px 4px;border-radius:3px;background:${cnt>=1?'rgba(0,0,0,.3)':'transparent'};cursor:pointer;margin:1px;">${esc(s.id)}</span>`;
+        }).join('')}
+        ${getTeamStickers(code).length>6?`<span style="font-size:9px;color:var(--muted);font-family:var(--mono);">+${getTeamStickers(code).length-6} más…</span>`:''}
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+function renderTeamView(code){
+  const team=TEAM_MAP[code]; if(!team) return '<p>Equipo no encontrado</p>';
+  const stickers=getTeamStickers(code);
+  const filtered=filteredStickers(stickers);
+  const tSt=getTeamStats(code);
+
+  const groupId=Object.entries(GROUPS).find(([g,codes])=>codes.includes(code))?.[0];
+
+  let html=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+    <button onclick="goTo('overview')" class="back-btn">← Todo</button>
+    ${groupId?`<button onclick="goTo('group:${groupId}')" class="back-btn">Grupo ${groupId}</button>`:''}
+    
+    <div style="flex:1"></div>
+    <button onclick="goTo('edit:${code}')" style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--bg-el);border:1px solid var(--border);color:var(--text);font-size:12px;font-family:var(--font);transition:all .15s;cursor:pointer;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">✏️ Orden / Editar</button>
+    
+    <div style="width:100%; display:flex;align-items:center;gap:10px;margin-top:4px;">
+      <span style="font-size:30px;">${team.flag}</span>
+      <div>
+        <div style="font-family:var(--title);font-size:22px;font-weight:800;letter-spacing:.04em;">${team.name}</div>
+        <div style="font-size:10px;color:var(--muted);font-family:var(--mono);">${tSt.have}/${tSt.total} · ${tSt.pct}%${groupId?` · Grupo ${groupId}`:''}</div>
+      </div>
+    </div>
+  </div>`;
+  html+=`<div style="background:var(--bg-el);border-radius:99px;height:4px;margin-bottom:14px;overflow:hidden;"><div style="height:100%;width:${tSt.pct}%;background:linear-gradient(90deg,var(--green),#10b981);border-radius:99px;transition:width .6s;"></div></div>`;
+  html+=`<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">${searchBar()}${filterBar()}</div>`;
+  html+=`<div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-family:var(--mono);">${filtered.length} láminas</div>`;
+  html+=`<div class="sticker-grid">${filtered.map(stickerCard).join('')}</div>`;
+  return html;
+}
+
+function renderEditTeam(code) {
+  const team = TEAM_MAP[code];
+  if(!team) return '<p>Equipo no encontrado</p>';
+
+  // Attach Drag & Drop listeners after the DOM renders
+  setTimeout(() => {
+    const list = document.getElementById('edit-list');
+    let draggedItem = null;
+    
+    list.querySelectorAll('.edit-item').forEach(item => {
+      item.addEventListener('dragstart', function(e) {
+        draggedItem = this;
+        e.dataTransfer.effectAllowed = 'move';
+        setTimeout(() => this.style.opacity = '0.5', 0);
+      });
+      item.addEventListener('dragend', function(e) {
+        this.style.opacity = '1';
+        draggedItem = null;
+        list.querySelectorAll('.edit-item').forEach(el => el.classList.remove('over'));
+      });
+      item.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        return false;
+      });
+      item.addEventListener('dragenter', function(e) {
+        if(this !== draggedItem) this.classList.add('over');
+      });
+      item.addEventListener('dragleave', function(e) {
+        this.classList.remove('over');
+      });
+      item.addEventListener('drop', function(e) {
+        e.stopPropagation();
+        this.classList.remove('over');
+        if (draggedItem !== this) {
+          const allItems = [...list.querySelectorAll('.edit-item')];
+          const draggedIdx = allItems.indexOf(draggedItem);
+          const thisIdx = allItems.indexOf(this);
+          
+          if (draggedIdx < thisIdx) {
+            this.parentNode.insertBefore(draggedItem, this.nextSibling);
+          } else {
+            this.parentNode.insertBefore(draggedItem, this);
+          }
+        }
+        return false;
+      });
+    });
+  }, 100);
+
+  let html = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <button onclick="goTo('team:${code}')" class="back-btn">← Volver</button>
+    <div style="font-family:var(--title);font-size:24px;font-weight:800;">Orden: ${team.flag} ${team.name}</div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Arrastra los jugadores para reordenarlos como en tu álbum físico o haz clic para editar sus nombres. (Ignora el escudo y foto grupal, esos ya están automatizados).</p>
+  <ul id="edit-list" style="list-style:none;padding:0;margin-bottom:20px;">`;
+  
+  team.players.forEach((p, i) => {
+    let num = i + 2; 
+    if (i >= 11) num = i + 3; // Saltamos la 13 (Foto grupal)
+    const stickerId = `${code}${num}`;
+
+    html += `<li class="edit-item" draggable="true" style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;cursor:grab;transition:all 0.1s;">
+      <span style="color:var(--muted);font-family:var(--mono);cursor:grab;padding-right:5px;">≡</span>
+      <span style="font-size:10px;font-weight:600;color:var(--blue);font-family:var(--mono);background:var(--blue-bg);padding:3px 6px;border-radius:4px;min-width:40px;text-align:center;">${stickerId}</span>
+      <input type="text" class="edit-player-input" value="${esc(p)}" style="flex:1;background:transparent;border:none;color:var(--text);font-family:var(--font);font-size:14px;outline:none;" />
+    </li>`;
+  });
+  
+  html += `</ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button onclick="saveTeamEdit('${code}')" style="background:var(--green);color:#000;border:none;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;">Guardar Equipo</button>
+    <button onclick="exportTeamsData()" style="background:var(--bg-el);color:var(--blue);border:1px solid var(--blue-brd);padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;">Exportar Código JS (GitHub)</button>
+  </div>
+  <textarea id="export-area" style="display:none;width:100%;height:240px;margin-top:16px;background:var(--bg-card);color:var(--green);border:1px solid var(--green-brd);border-radius:8px;padding:12px;font-family:var(--mono);font-size:11px;outline:none;white-space:pre;"></textarea>
+  `;
+
+  return html;
+}
+
+function renderSpecialView(secId){
+  const list=secId==='FWC'?FWC:CC;
+  const filtered=filteredStickers(list);
+  const st=getStats(list);
+  const flag=secId==='FWC'?'🌍':'🥤';
+  const name=secId==='FWC'?'Intro & Historia':'Coca-Cola';
+  let html=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <button onclick="goTo('overview')" class="back-btn">← Volver</button>
+    <span style="font-size:28px;">${flag}</span>
+    <div>
+      <div style="font-family:var(--title);font-size:22px;font-weight:800;">${name}</div>
+      <div style="font-size:10px;color:var(--muted);font-family:var(--mono);">${st.have}/${st.total} · ${st.pct}%</div>
+    </div>
+  </div>`;
+  html+=`<div style="background:var(--bg-el);border-radius:99px;height:4px;margin-bottom:14px;overflow:hidden;"><div style="height:100%;width:${st.pct}%;background:linear-gradient(90deg,var(--green),#10b981);border-radius:99px;transition:width .6s;"></div></div>`;
+  html+=`<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">${searchBar()}${filterBar()}</div>`;
+  html+=`<div class="sticker-grid">${filtered.map(stickerCard).join('')}</div>`;
+  return html;
+}
+
+// ─── Reset button ─────────────────────────────────────────────
+function resetZoneHtml(){
+  if(S.resetConfirm){
+    return `<div style="display:flex;gap:6px;align-items:center;background:var(--red-bg);border:1px solid var(--red-brd);border-radius:8px;padding:6px 10px;">
+      <span style="font-size:11px;color:var(--red);">¿Borrar todo?</span>
+      <button onclick="resetAll()" style="font-size:11px;padding:4px 9px;background:var(--red);color:#fff;border:none;border-radius:5px;font-family:var(--font);font-weight:600;cursor:pointer;">Sí</button>
+      <button onclick="S.resetConfirm=false;document.getElementById('resetZone').innerHTML=resetZoneHtml();" style="font-size:11px;padding:4px 9px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:5px;font-family:var(--font);cursor:pointer;">No</button>
+    </div>`;
+  }
+  return `<button onclick="S.resetConfirm=true;document.getElementById('resetZone').innerHTML=resetZoneHtml();" style="font-size:11px;padding:6px 12px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:7px;font-family:var(--font);cursor:pointer;">Reiniciar</button>`;
+}
+
+// ─── Master render ────────────────────────────────────────────
+function renderMain(){
+  const el=document.getElementById('mainContent'); if(!el) return;
+  el.classList.remove('view');
+  void el.offsetWidth; // reflow for animation
+  el.classList.add('view');
+
+  const v=S.view;
+  if(v==='overview') el.innerHTML=renderOverview();
+  else if(v.startsWith('group:')) el.innerHTML=renderGroupView(v.split(':')[1]);
+  else if(v.startsWith('team:')) el.innerHTML=renderTeamView(v.split(':')[1]);
+  else if(v.startsWith('edit:')) el.innerHTML=renderEditTeam(v.split(':')[1]);
+  else if(v.startsWith('special:')) el.innerHTML=renderSpecialView(v.split(':')[1]);
+  else el.innerHTML=renderOverview();
+}
+
+function updateHeaderSub(){
+  const st=getStats();
+  const el=document.getElementById('headerSub');
+  if(el) el.textContent=`${ALL_STICKERS.length} láminas · ${st.have} tengo · ${st.need} faltan · ${st.pct}%`;
+}
+
+function renderAll(){
+  renderNavTabs();
+  renderMain();
+  updateHeaderSub();
+  document.getElementById('resetZone').innerHTML=resetZoneHtml();
+  renderDriveWidget();
+}
+
+// ─── Init ──────────────────────────────────────────────────────
+const saved=loadLocal();
+if(saved&&typeof saved==='object') S.col=saved;
+renderAll();
+</script>
+<script src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+<script src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
+</body>
+</html>
